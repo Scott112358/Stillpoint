@@ -1,0 +1,29 @@
+{
+  "name": "stillpoint",
+  "version": "0.1.0",
+  "description": "A living seaside town where you can stop time. Three.js.",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "dev": "node build.mjs --dev && node server.mjs",
+    "shot": "node test/shot.cjs",
+    "test": "node --test --test-concurrency=1 \"test/*.mjs\"",
+    "smoke": "node test/smoke.cjs"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.66.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

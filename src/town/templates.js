@@ -1,0 +1,97 @@
+import { villageText } from '../core/village-name.js';
+// Town project templates (part 1 of 2; templates2.js has the rest). Each is parameterised: venues, targets,
+// length, the time of the event, who tends to organise it, what the over-promiser promises, its own twists and its
+// own words. Lines take {org} {venue} {when} {target} {raised} {title} {cause} {n} {got} {item} {last}.
+// kind: 'money' (a fundraising target), 'people' (turnout target), 'petition' (signatures + money).
+export const TEMPLATES_A = [
+  {
+    id: 'lifeboat', title: 'Lifeboat Sponsored Swim', get cause() { return villageText('the Merrowby lifeboat'); }, glyph: 'wave', col: '#c2593b', kind: 'money',
+    venues: [['pier', 3], ['promenade', 2]], len: [5, 7], at: [11, 3], target: { money: [350, 700], people: [14, 24] },
+    to: { id: 'lifeboatshop', reason: 'to the lifeboat' }, organiserJobs: ['fisher', 'lifeboatmgr', 'lifeboatvol'], organiserTraits: ['sporty', 'proud'],
+    promise: ['sponsors', 25, 40], twists: ['cold', 'benefactor', 'quiet', 'rain'],
+    lines: {
+      float: ['Who fancies a sponsored swim off {venue} for the lifeboat? Thinking {when}. Target {target}.', 'Right, the lifeboat needs a new engine and I say we swim for it. {venue}, {when}. Who\'s mad enough?'],
+      support: ['I\'ll sponsor anyone daft enough to get in that water', 'Count me in for a fiver a length', 'The lifeboat lads pulled my brother out in 09. Anything for them.'],
+      grumble: ['In this weather? You\'ll be needing the lifeboat yourselves', 'Last time somebody got cramp and they had to fish him out. Just saying.'],
+      day: ['Water\'s FREEZING but we\'re in! Come down to {venue} and cheer', 'Swimmers on {venue} now, tins going round'],
+      good: ['We did it! {raised} for the lifeboat. Thank you all, even the ones who just shouted from the rail', 'Final count {raised}. The crew are made up.'],
+      bad: ['Only {raised} in the end. Bit gutted but every penny helps the crew', 'Not our best. {raised}. The cold put a lot of people off.'],
+      twist: { cold: 'Sea temperature\'s dropped to 11 degrees. Half the swimmers have gone quiet on me.', rain: 'Forecast says rain for the swim. We\'re going ahead, we\'ll be wet anyway' },
+    },
+  },
+  {
+    id: 'fete', title: "St Brendan's Summer Fete", cause: "St Brendan's roof fund", glyph: 'cake', col: '#2f6d4f', kind: 'money',
+    venues: [['square', 3], ['church', 2]], len: [6, 8], at: [11, 5], weekend: true, target: { money: [500, 900], people: [25, 40] },
+    to: { id: 'outside', reason: "to St Brendan's roof fund" }, organiserJobs: ['vicar', 'retired'], organiserTraits: ['kind', 'nostalgic'],
+    promise: ['raffle prizes', 40, 60], twists: ['rain', 'cake', 'benefactor', 'clash'],
+    lines: {
+      float: ['The summer fete is back! {venue}, {when}. Cake stall, tombola, splat the rat. We need helpers and raffle prizes.', 'Shall we do the fete again? I\'m thinking {when} at {venue}. The church roof won\'t fix itself.'],
+      support: ['I\'ll do a lemon drizzle', 'Splat the rat! Bagsy the rat', 'Lovely. I can do teas if someone brings an urn'],
+      grumble: ['{last}', 'Same stalls as every year I suppose', 'Who\'s doing the tombola? Not Derek again'],
+      day: ['Fete\'s open! Bunting up, urn on, come down to {venue}', 'The cake stall is going FAST'],
+      good: ['What a day. {raised} for the roof. Thank you to every single baker', 'Fete raised {raised}! Best in years, the vicar nearly cried'],
+      bad: ['Well. {raised}. The rain did for us. Thanks to those who came', 'Quiet fete this year. {raised}. Next time I\'m booking the sun.'],
+      twist: { cake: 'Two people have entered the same Victoria sponge. Identical. I am not getting involved.', clash: 'The square\'s double-booked with the farmers lot, so we\'re moving the fete to {venue}' },
+    },
+  },
+  {
+    id: 'library', get title() { return villageText('Save Merrowby Library'); }, cause: 'keeping the library open', glyph: 'book', col: '#5a4e8c', kind: 'petition',
+    venues: [['library', 4], ['townhall', 2]], len: [6, 8], at: [10.5, 6], target: { money: [400, 700], people: [16, 26], sigs: [70, 110] },
+    to: { id: 'council', reason: 'to keep the library open' }, organiserJobs: ['librarian', 'retired', 'teacher'], organiserTraits: ['bookish', 'stubborn'],
+    promise: ['signatures', 60, 90], twists: ['council', 'quiet', 'benefactor', 'author'],
+    lines: {
+      float: ['The council want to cut the library\'s hours. We need a petition and some money to show we care. Read-in at {venue} {when}.', 'If we don\'t raise {target} and get signatures, the library goes down to four days. Who\'s with me?'],
+      support: ['Signed. I learned to read in that library', 'Where do I sign?', 'Don\'t they dare. My kids live in there on Saturdays'],
+      grumble: ['Does anyone actually use it though', 'Everything\'s on your phone now, no offence'],
+      day: ['Read-in at {venue} now, bring a book and a pen', 'We\'re handing the petition in today. Last chance to sign'],
+      good: ['The council have backed down! Library hours stay as they are. {raised} and {n} signatures did it', 'WE SAVED THE LIBRARY. Thank you all.'],
+      bad: ['They\'re cutting the hours anyway. Mondays and Wednesdays shut from next week. We tried.', 'Not enough. Library goes to reduced hours. I\'m gutted.'],
+      twist: { council: 'The council have moved the decision forward. We\'ve got less time than we thought.', author: 'A writer who grew up here has sent a signed box of books for the raffle!' },
+    },
+  },
+  {
+    id: 'beach', title: 'Promenade Beach Clean', cause: 'a cleaner beach', glyph: 'bag', col: '#2a7f86', kind: 'people',
+    venues: [['promenade', 4], ['pier', 1]], len: [5, 6], at: [9.5, 2.5], weekend: true, target: { money: [60, 120], people: [16, 28] },
+    to: { id: 'outside', reason: 'for bags and pickers' }, organiserTraits: ['sporty', 'kind', 'restless'],
+    promise: ['litter pickers', 20, 30], twists: ['seal', 'rain', 'quiet', 'bottle'],
+    lines: {
+      float: ['Beach clean on {venue} {when}. Gloves and bags provided. Let\'s get {target} people down there.', 'The sand by the groynes is a disgrace. Beach clean {when}, meet at {venue}?'],
+      support: ['I\'ll bring the kids, they love a litter picker', 'Good idea. I\'ll do the bit by the steps', 'Can I bring the dog?'],
+      grumble: ['The day-trippers drop it, the day-trippers can pick it up', '{last}'],
+      day: ['We\'re on the prom now, grab a bag!', 'Found a shopping trolley. On a BEACH. How.'],
+      good: ['{n} of us, {got} bags. The prom looks lovely. Thank you!', 'Beach clean done. {n} came. Brilliant.'],
+      bad: ['Only {n} turned up. We did what we could', 'Small turnout. Next time I\'ll bribe you all with chips.'],
+      twist: { seal: 'There\'s a SEAL on the beach. Everyone keep back, I\'ve rung the coastguard.', bottle: 'Found a message in a bottle! It\'s from a kid in Ireland. Dated last year.' },
+    },
+  },
+  {
+    id: 'lights', title: 'Winter Lights Switch-On', cause: 'the winter lights', glyph: 'star', col: '#c98a2b', kind: 'money',
+    venues: [['square', 5]], len: [6, 8], at: [17, 2.5], target: { money: [400, 800], people: [25, 40] },
+    to: { id: 'outside', reason: 'for the winter lights' }, organiserJobs: ['shopkeeper', 'cafeowner', 'landlord'], organiserTraits: ['cheerful', 'nostalgic'],
+    promise: ['strings of lights', 30, 50], twists: ['fuse', 'benefactor', 'rain', 'quiet'],
+    lines: {
+      float: ['Winter lights! We need {target} for new strings round Clock Square. Switch-on {when}.', 'Who wants to do the winter lights this year? Switch-on at {venue} {when}, mulled wine, the lot.'],
+      support: ['Ooh yes. Mulled wine stall, I\'m in', 'The kids will love it', 'I\'ll chip in. The square looks so sad in the dark'],
+      grumble: ['Who\'s paying the electric', '{last}'],
+      day: ['Switch-on at 5, Clock Square! Come and count down', 'Lights are up, just need the button pressing'],
+      good: ['They\'re ON! {raised} raised, the square\'s glowing. Thank you everyone', 'What a night. {raised} for the lights.'],
+      bad: ['We only managed half the strings. {raised}. Still pretty though', '{raised}. Lights are up, sort of.'],
+      twist: { fuse: 'The fuse blew on the count of one. Total darkness. Someone\'s gone for a torch.' },
+    },
+  },
+  {
+    id: 'pier', title: 'Pier Repair Appeal', cause: 'the pier repairs', glyph: 'pier', col: '#3f7f8c', kind: 'money',
+    venues: [['pier', 4], ['promenade', 1]], len: [6, 8], at: [12, 4], target: { money: [700, 1200], people: [18, 30] },
+    to: { id: 'outside', reason: 'to the pier builders' }, organiserJobs: ['builder', 'retired', 'icecream'], organiserTraits: ['nostalgic', 'stubborn'],
+    promise: ['planks sponsored', 40, 80], twists: ['survey', 'benefactor', 'quiet', 'rain'],
+    lines: {
+      float: ['Boards on the end of the pier are going. Sponsor-a-plank appeal, open day on {venue} {when}. Target {target}.', 'If we don\'t fix the pier, they\'ll fence it off. Appeal starts now. Open day {when}.'],
+      support: ['I proposed on that pier. Put me down for a plank', 'Sponsor a plank for my dad please, he fished off the end every Sunday', 'Ten quid from me'],
+      grumble: ['It\'s been falling down since 1974', '{last}'],
+      day: ['Pier open day! Every plank sponsored gets a little brass plate', 'Come and walk the pier, buckets at the gate'],
+      good: ['{raised}! The builders start next month. The pier stays open', 'Pier appeal smashed it. {raised}. I\'m welling up.'],
+      bad: ['{raised}. Not enough for the whole end. They\'re fencing off the last bit', 'We\'re short. {raised}. We\'ll go again in spring.'],
+      twist: { survey: 'Surveyor\'s report is worse than we thought. Two more sections need doing.' },
+    },
+  },
+];

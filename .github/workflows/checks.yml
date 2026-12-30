@@ -1,0 +1,23 @@
+name: Offline game checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: node test/serversweep.cjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run smoke
+      - run: node build.mjs --out=dist-journal
+      - run: node test/journal-browser.cjs
