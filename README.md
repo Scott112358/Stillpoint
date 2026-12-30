@@ -2,9 +2,9 @@
 
 **A British seaside village in a jar. You can stop time. The residents have plans of their own.**
 
-[![Watch the Stillpoint trailer. A miniature seaside village sits under glass beside a clock.](docs/media/Stillpoint-trailer-GitHub.jpg)](docs/media/Stillpoint-trailer-GitHub.mp4)
+https://github.com/user-attachments/assets/036dcd25-3222-4318-b736-db78797d2c61
 
-[**Watch the 80-second trailer**](docs/media/Stillpoint-trailer-GitHub.mp4) · [Follow the village’s choices](docs/field-guide.md#using-the-journal)
+[**Download the 80-second trailer (MP4, 9.8 MB)**](docs/media/Stillpoint-trailer-GitHub.mp4) · [Follow the village’s choices](docs/field-guide.md#using-the-journal)
 
 Press **Q** and the bus stops, the gulls hang in the air and you can carry on walking. Two clocks keep score. **Age** follows the village. **Lived** counts every second you spend in the stillness.
 
