@@ -1,4 +1,5 @@
 // vehicles-big.js: part lists for the double-decker bus, fire engine and commuter train segments.
+import { SPEC } from '../../life/vehspec.js';
 import { rr, box } from './vehicles-raster.js';
 import { GLASS, TYRE, trim } from './vehicles-cars.js';
 
@@ -31,20 +32,23 @@ export function bus() {
 }
 
 export function fire() {
-  const W = 2.34, L = 7.6, red = '#c4161c';
-  const o = { len: L, wid: W, zf: 2.6, zr: -2.4, hx: 0.8, hw: 0.34, hy: 0.7, hh: 0.18, tx: 0.9, tw: 0.18, ty: 0.9, th: 0.3 };
+  const { len: L, wid: W, zf, zr } = SPEC.fire;
+  const red = '#c4161c', front = L / 2;
+  // The trim and headlight beams use the traffic footprint. Anchor the cab to that same nose.
+  const cab = (width, rear, inset, radius) => rr(0, (front - inset + rear) / 2, width, front - inset - rear, radius, 3);
+  const o = { len: L, wid: W, zf, zr, hx: 0.8, hw: 0.34, hy: 0.7, hh: 0.18, tx: 0.9, tw: 0.18, ty: 0.9, th: 0.3 };
   const ph = (n) => n ? { c: '#8fc0ff', g: '#9fc8ff' } : { c: '#2f5fe0', g: '#2f5fe0' };
   return { len: L, wid: W, h: 3.4, phases: 2, parts: (p) => [...trim(o),
-    { p: rr(0, 1.6, W, 2.6, 0.4, 3), y0: 0.3, y1: 1.6, c: red, top: 'hi' },
-    { p: rr(0, 2.0, W - 0.1, 1.5, 0.3, 3), y0: 1.6, y1: 2.2, c: GLASS, tp: 0.9, top: 'hi' },
-    { p: rr(0, 1.6, W - 0.2, 1.6, 0.28, 3), y0: 2.2, y1: 2.32, c: red, top: 'hi' },
-    { p: rr(0, -1.4, W, 4.6, 0.3, 2), y0: 0.4, y1: 2.5, c: red, top: 'hi' },
+    { p: cab(W, 0.3, 0, 0.3), y0: 0.3, y1: 1.6, c: red, top: 'hi' },
+    { p: cab(W - 0.1, 0.9, 0.15, 0.3), y0: 1.6, y1: 2.2, c: GLASS, tp: 0.9, top: 'hi' },
+    { p: cab(W - 0.2, 0.8, 0.5, 0.28), y0: 2.2, y1: 2.32, c: red, top: 'hi' },
+    { p: rr(0, -1.45, W, 4.7, 0.3, 2), y0: 0.4, y1: 2.5, c: red, top: 'hi' },
     ...[-1, 1].flatMap((sx) => [0, 1, 2].map((i) => ({ p: box(sx * (W / 2 + 0.012), -2.6 + i * 1.3, 0.04, 1.1), y0: 0.7, y1: 2.1, c: '#b9bec6', top: 'b' }))),
     ...[-1, 1].map((sx) => ({ p: box(sx * (W / 2 + 0.02), 0, 0.03, 4.4), y0: 1.1, y1: 1.25, c: '#f2d21b', top: 'b' })),
     ...[-1, 1].map((sx) => ({ p: box(sx * 0.42, -1.4, 0.16, 4.2), y0: 2.5, y1: 2.72, c: '#b9bec6', top: 'hi' })),
     { p: box(0, -1.4, 1.4, 0.12), y0: 2.5, y1: 2.64, c: '#8e949c', top: 'b' }, { p: box(0, -0.8, 1.4, 0.12), y0: 2.5, y1: 2.64, c: '#8e949c', top: 'b' }, { p: box(0, -2.4, 1.4, 0.12), y0: 2.5, y1: 2.64, c: '#8e949c', top: 'b' },
-    { p: box(-0.5, 1.6, 0.5, 0.22), y0: 2.32, y1: 2.5, c: ph(p).c, glow: ph(p).g, emit: true, top: 'hi' },
-    { p: box(0.5, 1.6, 0.5, 0.22), y0: 2.32, y1: 2.5, c: ph(1 - p).c, glow: ph(1 - p).g, emit: true, top: 'hi' },
+    { p: box(-0.5, 2.45, 0.5, 0.22), y0: 2.32, y1: 2.5, c: ph(p).c, glow: ph(p).g, emit: true, top: 'hi' },
+    { p: box(0.5, 2.45, 0.5, 0.22), y0: 2.32, y1: 2.5, c: ph(1 - p).c, glow: ph(1 - p).g, emit: true, top: 'hi' },
     { p: box(0, -L / 2 + 0.02, W - 0.3, 0.05), y0: 0.5, y1: 1.1, c: '#f2d21b', top: 'b' },
     ...[-1, 1].flatMap((sx) => [
       { p: box(sx * 0.8, L / 2 - 0.02, 0.34, 0.1), y0: 0.7, y1: 0.9, c: '#fff0c2', glow: '#ffe9a8', emit: true, top: 'hi' },
